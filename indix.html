@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حمزه حساب | مطور تطبيقات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --accent-color: #00f2fe; 
+            --secondary-accent: #7000ff; 
+            --white-pure: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #050505, #0a0a2e, #1a0033);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: var(--white-pure);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-link {
+            color: var(--white-pure);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+            opacity: 1;
+        }
+
+        .main-wrapper {
+            width: 95%;
+            max-width: 900px;
+            margin: 100px 0 40px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .header-info { text-align: center; }
+        .header-info h1 { font-size: 3rem; margin: 0; color: var(--accent-color); text-shadow: 0 0 20px rgba(0, 242, 254, 0.3); }
+        .header-info p { font-size: 1.4rem; opacity: 0.8; margin-top: 10px; }
+
+        .section-title {
+            color: var(--accent-color);
+            font-size: 1.6rem;
+            margin: 10px 0 25px;
+            border-right: 4px solid var(--secondary-accent);
+            padding-right: 15px;
+        }
+
+        .personal-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            align-items: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 20px;
+            border-radius: 15px;
+        }
+
+        .info-item i { color: var(--accent-color); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .project-card i { font-size: 2rem; color: var(--accent-color); margin-bottom: 15px; }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: rgba(112, 0, 255, 0.1);
+            padding: 8px 22px;
+            border-radius: 50px;
+            border: 1px solid rgba(112, 0, 255, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .contact-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .contact-link {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 18px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover { background: var(--accent-color); color: #000; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="nav-link">الرئيسية</a>
+    <a href="#projects" class="nav-link">المشاريع</a>
+    <a href="#skills" class="nav-link">المهارات</a>
+    <a href="#contact" class="nav-link">تواصل معي</a>
+</nav>
+
+<div class="main-wrapper">
+    <div id="home" class="glass-card header-info">
+        <h1>حمزه حساب</h1>
+        <p>مطور تطبيقات</p>
+        
+        <div class="personal-info">
+            <div class="info-item"><i class="fas fa-user"></i> الاسم: حمزة حساب</div>
+            <div class="info-item"><i class="fas fa-id-card"></i> العمر: 25 عاماً</div>
+        </div>
+    </div>
+
+    <div id="projects" class="glass-card">
+        <h2 class="section-title">مشاريعي البرمجية</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <i class="fas fa-city"></i>
+                <h3>مشروع سند (Sanad)</h3>
+                <p>منصة عقارية متكاملة للسوق العراقي تتيح عرض العقارات والخرائط التفاعلية وتسهيل التواصل بين المستخدمين.</p>
+            </div>
+            
+            <div class="project-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>مشروع دكتورك (Doctork)</h3>
+                <p>نظام طبي ذكي لحجز المواعيد مع لوحات تحكم متقدمة لإدارة السجلات والعمليات الطبية.</p>
+            </div>
+
+            <div class="project-card">
+                <i class="fas fa-brain"></i>
+                <h3>رفيق الحياة (Rafeeq)</h3>
+                <p>تطبيق استشارات مدعوم بالذكاء الاصطناعي لتقديم الدعم الفني والمهني والاجتماعي.</p>
+            </div>
+
+            <div class="project-card">
+                <i class="fas fa-layer-group"></i>
+                <h3>البورتفوليو الشخصي</h3>
+                <p>واجهة عرض احترافية تم تطويرها لاستعراض مهاراتي البرمجية وتصميمات واجهات المستخدم.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="skills" class="glass-card">
+        <h2 class="section-title">المهارات التقنية</h2>
+        <div class="skills-container">
+            <div class="skill-tag">Flutter / Dart</div>
+            <div class="skill-tag">Firebase</div>
+            <div class="skill-tag">FlutterFlow</div>
+            <div class="skill-tag">Gemini AI API</div>
+            <div class="skill-tag">UI/UX Design</div>
+        </div>
+    </div>
+
+    <div id="contact" class="glass-card">
+        <h2 class="section-title">تواصل معي</h2>
+        <div class="contact-box">
+            <a href="https://wa.me/9647838866764" target="_blank" class="contact-link"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="https://instagram.com/isrx" target="_blank" class="contact-link"><i class="fab fa-instagram"></i> انستقرام</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
